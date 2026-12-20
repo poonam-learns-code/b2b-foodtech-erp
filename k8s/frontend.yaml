@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: foodtech-frontend
+  namespace: foodtech-erp
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: foodtech-frontend
+  template:
+    metadata:
+      labels:
+        app: foodtech-frontend
+    spec:
+      containers:
+        - name: foodtech-frontend
+          image: your-dockerhub-username/foodtech-frontend:latest
+          ports:
+            - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: foodtech-frontend
+  namespace: foodtech-erp
+spec:
+  type: LoadBalancer
+  selector:
+    app: foodtech-frontend
+  ports:
+    - port: 80
+      targetPort: 80
