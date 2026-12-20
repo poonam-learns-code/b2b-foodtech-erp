@@ -9,6 +9,25 @@ A production-grade, multi-microservice B2B Restaurant Supply ERP built with **Sp
 ## Live Dashboard Preview
 ![B2B FoodTech ERP Dashboard](./screenshots/05b-frontend-dashboard.png)
 
+## Architecture
+
+```mermaid
+flowchart LR
+    U[User / Restaurant / Vendor] --> FE[React Frontend - Vercel]
+    FE --> US[user-service :8081]
+    FE --> PS[product-service :8082]
+    FE --> OS[order-service :8083]
+    OS -- WebClient --> PS
+    US --> DB1[(MongoDB: users_db)]
+    PS --> DB2[(MongoDB: products_db)]
+    OS --> DB3[(MongoDB: orders_db)]
+```
+
+- **user-service** (`8081`): JWT authentication, role-based access (`ADMIN`, `VENDOR`, `RESTAURANT`) & MongoDB (`users_db`).
+- **product-service** (`8082`): Wholesale catalog, low-stock & batch expiry alerts, stock reserve/release APIs (`products_db`).
+- **order-service** (`8083`): Bulk orders, auto-generated invoices (`INV-...`), WebClient inter-service stock reservation, order lifecycle (`orders_db`).
+- **frontend** (`5173` dev / `3000` Docker): React 18 + TypeScript + Vite + TailwindCSS role-based dashboard.
+
 ## Project Screenshots
 - **1. Project Folder Structure:**
   ![Project Folder Structure](./screenshots/01-project-folder-structure.png)
@@ -24,12 +43,6 @@ A production-grade, multi-microservice B2B Restaurant Supply ERP built with **Sp
   ![Docker Compose Setup](./screenshots/06-docker-compose-setup.png)
 - **7. Jenkinsfile CI/CD Setup:**
   ![Jenkinsfile CI/CD Setup](./screenshots/07-jenkinsfile-setup.png)
-
-## Architecture
-- **user-service** (`8081`): JWT authentication, role-based access (`ADMIN`, `VENDOR`, `RESTAURANT`) & MongoDB (`users_db`).
-- **product-service** (`8082`): Wholesale catalog, low-stock & batch expiry alerts, stock reserve/release APIs (`products_db`).
-- **order-service** (`8083`): Bulk orders, auto-generated invoices (`INV-...`), WebClient inter-service stock reservation, order lifecycle (`orders_db`).
-- **frontend** (`5173` dev / `3000` Docker): React 18 + TypeScript + Vite + TailwindCSS role-based dashboard.
 
 ## DevOps & Cloud Stack
 - **Containerization:** Multi-stage Dockerfiles + `docker-compose.yml`
