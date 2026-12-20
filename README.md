@@ -9,6 +9,16 @@ A production-grade, multi-microservice B2B Restaurant Supply ERP built with **Sp
 ## Live Dashboard Preview
 ![B2B FoodTech ERP Dashboard](./screenshots/05b-frontend-dashboard.png)
 
+## Project Screenshots
+- **Step 1:** ![Step 1](./screenshots/01-screenshot.png)
+- **Step 2:** ![Step 2](./screenshots/02-screenshot.png)
+- **Step 3:** ![Step 3](./screenshots/03-screenshot.png)
+- **Step 4:** ![Step 4](./screenshots/04-screenshot.png)
+- **Step 5 (Frontend Dashboard):** ![Frontend Dashboard](./screenshots/05b-frontend-dashboard.png)
+- **Step 6:** ![Step 6](./screenshots/06-screenshot.png)
+- **Step 7:** ![Step 7](./screenshots/07-screenshot.png)
+- **Step 8 (AWS EKS Deployment):** ![EKS Deployment Success](./screenshots/08-eks-deploy-success.png)
+
 ## Architecture
 - **user-service** (`8081`): JWT authentication, role-based access (`ADMIN`, `VENDOR`, `RESTAURANT`) & MongoDB (`users_db`).
 - **product-service** (`8082`): Wholesale catalog, low-stock & batch expiry alerts, stock reserve/release APIs (`products_db`).
