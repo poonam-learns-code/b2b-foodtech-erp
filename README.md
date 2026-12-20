@@ -2,6 +2,10 @@
 
 A production-grade, multi-microservice B2B Restaurant Supply ERP built with **Spring Boot**, **React 18 (Vite + TailwindCSS)**, **MongoDB**, **Docker**, **Jenkins CI/CD**, **Terraform**, and **AWS EKS**.
 
+## Live Demo
+- **Frontend Dashboard (Vercel):** https://b2b-foodtech-erp.vercel.app/
+- **GitHub Repository:** https://github.com/poonam-learns-code/b2b-foodtech-erp
+
 ## Live Dashboard Preview
 ![B2B FoodTech ERP Dashboard](./screenshots/05b-frontend-dashboard.png)
 
@@ -14,9 +18,20 @@ A production-grade, multi-microservice B2B Restaurant Supply ERP built with **Sp
 ## DevOps & Cloud Stack
 - **Containerization:** Multi-stage Dockerfiles + `docker-compose.yml`
 - **CI/CD Pipeline:** Jenkins (`jenkins/Jenkinsfile`) with Maven Build, SonarCloud code quality analysis, Trivy filesystem scan, and Docker Hub push
-- **Infrastructure as Code:** Terraform (`infra/`) provisioning AWS VPC & EKS (`ap-south-1`)
+- **Infrastructure as Code:** Terraform (`infra/`) provisioning AWS VPC & EKS (`v1.31` + `AL2023`) in `ap-south-1`
 - **Orchestration:** Kubernetes manifests (`k8s/`) for all services & MongoDB
 
 ## Quick Start (Local with Docker Compose)
 ```bash
 docker compose up --build -d
+```
+Access frontend at `http://localhost:3000`.
+
+## AWS EKS Deployment (Terraform)
+```bash
+cd infra
+terraform init
+terraform apply
+kubectl apply -f ../k8s/
+```
+> **Cost Control:** Always run `terraform destroy` after demos to avoid AWS billing.
