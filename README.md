@@ -10,14 +10,20 @@ A production-grade, multi-microservice B2B Restaurant Supply ERP built with **Sp
 ![B2B FoodTech ERP Dashboard](./screenshots/05b-frontend-dashboard.png)
 
 ## Project Screenshots
-- **Step 1:** ![Step 1](./screenshots/01-screenshot.png)
-- **Step 2:** ![Step 2](./screenshots/02-screenshot.png)
-- **Step 3:** ![Step 3](./screenshots/03-screenshot.png)
-- **Step 4:** ![Step 4](./screenshots/04-screenshot.png)
-- **Step 5 (Frontend Dashboard):** ![Frontend Dashboard](./screenshots/05b-frontend-dashboard.png)
-- **Step 6:** ![Step 6](./screenshots/06-screenshot.png)
-- **Step 7:** ![Step 7](./screenshots/07-screenshot.png)
-- **Step 8 (AWS EKS Deployment):** ![EKS Deployment Success](./screenshots/08-eks-deploy-success.png)
+- **1. Project Folder Structure:**
+  ![Project Folder Structure](./screenshots/01-project-folder-structure.png)
+- **2. User Service Structure:**
+  ![User Service Structure](./screenshots/02-user-service-structure.png)
+- **3. Product Service Structure:**
+  ![Product Service Structure](./screenshots/03-product-service-structure.png)
+- **4. Order Service Structure:**
+  ![Order Service Structure](./screenshots/04-order-service-structure.png)
+- **5. Frontend Structure:**
+  ![Frontend Structure](./screenshots/05-frontend-structure.png)
+- **6. Docker Compose Setup:**
+  ![Docker Compose Setup](./screenshots/06-docker-compose-setup.png)
+- **7. Jenkinsfile CI/CD Setup:**
+  ![Jenkinsfile CI/CD Setup](./screenshots/07-jenkinsfile-setup.png)
 
 ## Architecture
 - **user-service** (`8081`): JWT authentication, role-based access (`ADMIN`, `VENDOR`, `RESTAURANT`) & MongoDB (`users_db`).
