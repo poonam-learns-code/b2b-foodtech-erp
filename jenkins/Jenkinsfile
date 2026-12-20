@@ -1,0 +1,68 @@
+pipeline {
+    agent any
+
+    environment {
+        DOCKERHUB_CREDENTIALS = credentials('dockerhub-creds')
+        SONAR_TOKEN           = credentials('sonar-token')
+        DOCKER_USER           = 'your-dockerhub-username'
+        IMAGE_TAG             = "${env.BUILD_NUMBER}"
+    }
+
+    stages {
+        stage('Checkout Code') {
+            steps {
+                git branch: 'main', url: 'https://github.com/poonam-learns-code/b2b-foodtech-erp.git'
+            }
+        }
+
+        stage('Build Microservices (Maven)') {
+            steps {
+                sh 'mvn -f backend/user-service/pom.xml clean package -DskipTests'
+                sh 'mvn -f backend/product-service/pom.xml clean package -DskipTests'
+                sh 'mvn -f backend/order-service/pom.xml clean package -DskipTests'
+            }
+        }
+
+        stage('SonarCloud Code Analysis') {
+            steps {
+                sh '''
+                  mvn -f backend/user-service/pom.xml sonar:sonar \
+                    -Dsonar.projectKey=b2b-foodtech-user-service \
+                    -Dsonar.host.url=https://sonarcloud.io \
+                    -Dsonar.token=$SONAR_TOKEN
+                '''
+            }
+        }
+
+        stage('Trivy Filesystem Security Scan') {
+            steps {
+                sh 'trivy fs --severity HIGH,CRITICAL --exit-code 0 .'
+            }
+        }
+
+        stage('Docker Build & Push') {
+            steps {
+                sh '''
+                  echo $DOCKERHUB_CREDENTIALS_PSW | docker login -u $DOCKERHUB_CREDENTIALS_USR --password-stdin
+                  docker build -t $DOCKER_USER/user-service:$IMAGE_TAG ./backend/user-service
+                  docker build -t $DOCKER_USER/product-service:$IMAGE_TAG ./backend/product-service
+                  docker build -t $DOCKER_USER/order-service:$IMAGE_TAG ./backend/order-service
+                  docker build -t $DOCKER_USER/foodtech-frontend:$IMAGE_TAG ./frontend
+                  docker push $DOCKER_USER/user-service:$IMAGE_TAG
+                  docker push $DOCKER_USER/product-service:$IMAGE_TAG
+                  docker push $DOCKER_USER/order-service:$IMAGE_TAG
+                  docker push $DOCKER_USER/foodtech-frontend:$IMAGE_TAG
+                '''
+            }
+        }
+    }
+
+    post {
+        success {
+            echo "Pipeline succeeded! Images tagged with build #${env.BUILD_NUMBER} pushed to Docker Hub."
+        }
+        failure {
+            echo "Pipeline failed. Check logs for details."
+        }
+    }
+}
